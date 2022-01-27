@@ -1,0 +1,79 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using EmpWebApp.Areas.Identity.Data
+@inject SignInManager<ApplicationUser> singInManager
+@model EmpWebApp.Models.Employee
+
+@{
+    ViewData["Title"] = "Create";
+}
+@if (singInManager.IsSignedIn(User))
+{
+    <h4>Employee Form</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="AddOrEdit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input asp-for="EmployeeId" type="hidden" />
+                <div class="form-group">
+                    <label asp-for="EmployeeName" class="control-label"></label>
+                    <input asp-for="EmployeeName" class="form-control" />
+                    <span asp-validation-for="EmployeeName" class="text-danger"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label asp-for="EmpCode" class="control-label"></label>
+                        <input asp-for="EmpCode" class="form-control" />
+                        <span asp-validation-for="EmpCode" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label asp-for="Designation" class="control-label"></label>
+                        <input asp-for="Designation" class="form-control" />
+                        <span asp-validation-for="Designation" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="EmpLocation" class="control-label"></label>
+                    <input asp-for="EmpLocation" class="form-control" />
+                    <span asp-validation-for="EmpLocation" class="text-danger"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <input type="submit" value="Submit" class="btn btn-primary btn-block" />
+                    </div>
+                    <div class="form-group col-md-6">
+                        <a class="btn btn-secondary btn-block" asp-action="Index"> <i class="fa fa-table"></i> Back to List</a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+}
+else
+{
+<div class="container">
+    <div class="row justify-content-center mr-lg-5">
+        <div class="col-md-4">
+            <div class="modal-content  ">
+                <div class="modal-header">
+                    <h5 class="modal-title">Authorization</h5>
+                </div>
+                <div class="modal-body">
+                    <h5 class="mr-5" style="color:red">Authorization required</h5> <br />
+
+                    <h6>
+                        <a style="font-family:Verdana;" href="/Identity/Account/Login">Click Here</a>
+                        to Sing In
+                    </h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

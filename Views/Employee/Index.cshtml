@@ -1,0 +1,81 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using EmpWebApp.Areas.Identity.Data
+@inject SignInManager<ApplicationUser> singInManager
+@model IEnumerable<EmpWebApp.Models.Employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@if (singInManager.IsSignedIn(User))
+{
+
+    <h4>Employee Registation</h4>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.EmployeeName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.EmpCode)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Designation)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.EmpLocation)
+                </th>
+                <th>
+                    <a asp-action="AddOrEdit" class="btn btn-outline-success"> <i class="far fa-plus-square"></i> Employee</a>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EmployeeName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EmpCode)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Designation)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EmpLocation)
+                    </td>
+                    <td>
+                        <a asp-action="AddOrEdit" asp-route-id="@item.EmployeeId"><i class="fa fa-pencil-alt fa-lg"></i> </a> |
+                        <a asp-action="Delete" asp-route-id="@item.EmployeeId" class="text-danger ml-1" onclick="return confirm('Are sure to delete this record?')"><i class="far fa-trash-alt fa-lg"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+<div class="container">
+    <div class="row justify-content-center mr-lg-5">
+        <div class="col-md-4">
+            <div class="modal-content  ">
+                <div class="modal-header">
+                    <h5 class="modal-title">Authorization</h5>
+                </div>
+                <div class="modal-body">
+                    <h5 class="mr-5" style="color:red">Authorization required</h5> <br />
+                    <h6>
+                        <a style="font-family:Verdana;" href="/Identity/Account/Login">Click Here</a>
+                        to Sing In
+                    </h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+   
+}

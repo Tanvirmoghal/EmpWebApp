@@ -1,0 +1,162 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using EmpWebApp.Areas.Identity.Data
+@inject SignInManager<ApplicationUser> singInManager
+@{
+    ViewData["Title"] = "CoreWebApp";
+
+}
+@if (singInManager.IsSignedIn(User))
+{
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="~/css/tooplate-style.css" rel="stylesheet" />
+        <link href="~/css/site.css" rel="stylesheet" />
+        <title>ASP.NET Core</title>
+        <!--
+
+        Template 2107 New Spot
+
+        http://www.tooplate.com/view/2107-new-spot
+
+        -->
+    </head>
+
+    <body>
+        <div class="tm-container mx-auto">
+            <section class="tm-section pt-2 pb-3">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 tm-flex-center-v tm-section-left">
+                            <h2 class="tm-color-secondary mb-4">Develop ASP.NET Core apps</h2>
+                            <p class="mb-4">
+                                ASP.NET Core is a free and open-source web framework and successor to ASP.NET, developed by Microsoft. It is a modular framework that runs on both the full .
+                            </p>
+                            <p class="mb-5">
+                                NET Framework, on Windows, and the cross-platform .NET. However ASP.NET Core version 3 works only on .NET Core dropping support of the .NET Framework.
+                            </p>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 tm-circle-img-container tm-contact-right">
+                            <div class="slideshow-container" style="align-content:center">
+                                <div class="mySlides ">
+                                    <img src="~/Images/aspnet.jpg" alt="Image" style="width:350px; height:310px" class="rounded-circle tm-circle-img">
+                                </div>
+
+                            </div>
+                            <br />
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <section id="tm-section-2" class="tm-section pt-2 pb-2">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-4 tm-circle-img-container">
+                            <img src="~/Images/nnt.jpg" alt="Image" style="width:300px; height:250px" class="rounded-circle tm-circle-img">
+
+                        </div>
+                        <div class="col-xl-6 col-lg-7 tm-flex-center-v tm-text-container tm-section-left">
+                            <h2 class="tm-color-secondary mb-6">More about ASP.NET Core</h2>
+                            <p class="mb-6">
+                                The framework is a complete rewrite that unites the previously separate ASP.NET MVC
+                                and ASP.NET Web API into a single programming model. Despite being a new framework,
+                                built on a new web stack, it does have a high degree of concept compatibility with ASP.NET.
+
+                            </p>
+                            <p class="mb-6">
+                                The ASP.NET Core framework supports side-by-side versioning so that different applications being developed on a single
+                                machine can target different versions of ASP.NET Core. This is not possible with previous versions of ASP.NET.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+        </div>
+        <script src="~/js/smooth-scroll.polyfills.min.js"></script>
+        <!-- https://github.com/cferdinandi/smooth-scroll -->
+        <script>
+            var scroll = new SmoothScroll('a[href*="#"]', {
+                easing: 'easeInOutQuart',
+                speed: 800
+            });
+
+
+            var slideIndex = 1;
+            showSlides(slideIndex);
+
+            function plusSlides(n) {
+                showSlides(slideIndex += n);
+            }
+
+            function currentSlide(n) {
+                showSlides(slideIndex = n);
+            }
+
+            function showSlides(n) {
+                var i;
+                var slides = document.getElementsByClassName("mySlides");
+                var dots = document.getElementsByClassName("dot");
+                if (n > slides.length) { slideIndex = 1 }
+                if (n < 1) { slideIndex = slides.length }
+                for (i = 0; i < slides.length; i++) {
+                    slides[i].style.display = "none";
+                }
+                for (i = 0; i < dots.length; i++) {
+                    dots[i].className = dots[i].className.replace(" active", "");
+                }
+                slides[slideIndex - 1].style.display = "block";
+                dots[slideIndex - 1].className += " active";
+            }
+        </script>
+    </body>
+</html>
+}
+else
+{
+
+<div class="container">
+    <div class="row">
+        <div class="col-xl-6 col-lg-6 tm-flex-center-v tm-section-left">
+            <h2 class="tm-color-secondary mb-4">WelCome To ASP.NET Core application</h2>
+            <p class="mb-4">
+                ASP.NET Core is a free and open-source web framework and successor to ASP.NET, developed by Microsoft. It is a modular framework that runs on both the full .
+            </p>
+            <p class="mb-2">
+                NET Framework, on Windows, and the cross-platform .NET. However ASP.NET Core version 3 works only on .NET Core dropping support of the .NET Framework.
+            </p>
+            <p class="mb-1">
+            <p>
+                <a style="font-family:Verdana;" href="/Identity/Account/Login">Click Here </a>
+                to sing In the Application.
+            </p>
+
+        </div>
+        <div class="col-xl-6 col-lg-6 tm-circle-img-container tm-contact-right">
+            <div class="slideshow-container" style="align-content:center">
+                <div class="mySlides ">
+                    <img src="~/Images/netimg.jpg" alt="Image" style="width:380px; height:310px" class="rounded-circle tm-circle-img">
+                </div>
+
+            </div>
+            <br />
+
+        </div>
+
+
+    </div>
+</div>
+
+}

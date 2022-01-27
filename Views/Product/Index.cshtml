@@ -1,0 +1,88 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using EmpWebApp.Areas.Identity.Data
+@inject SignInManager<ApplicationUser> singInManager
+@model IEnumerable<EmpWebApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+@if (singInManager.IsSignedIn(User))
+{
+    <h4>Product List</h4>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProductCode)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProductName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProductType)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UnitPrice)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.VATPer)
+                </th>
+
+                <th>
+                    <a asp-action="AddOrEdit" class="btn btn-outline-success"> <i class="far fa-plus-square"></i> Product</a>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProductCode)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProductName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProductType)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.UnitPrice)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.VATPer)
+                    </td>
+
+                    <td>
+                        <a asp-action="AddOrEdit" asp-route-id="@item.ProductId"><i class="fa fa-pencil-alt fa-lg"></i></a> |
+                        <a asp-action="Delete" asp-route-id="@item.ProductId" class="text-danger ml-1" onclick="return confirm('Are sure to delete this record?')"><i class="far fa-trash-alt fa-lg"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="container">
+        <div class="row justify-content-center mr-lg-5">
+            <div class="col-md-4">
+                <div class="modal-content  ">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Authorization</h5>
+                    </div>
+                    <div class="modal-body">
+                        <h5 class="mr-5" style="color:red">Authorization required</h5> <br />
+                        <h6>
+                            <a style="font-family:Verdana;" href="/Identity/Account/Login">Click Here</a>
+                            to Sing In
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

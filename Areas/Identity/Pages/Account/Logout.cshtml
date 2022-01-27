@@ -1,0 +1,55 @@
+﻿@page
+@model EmpWebApp.Areas.Identity.Pages.Account.LogoutModel
+@{
+   
+}
+
+
+<header>
+    <h1>@ViewData["Title"]</h1>
+    @{
+        if (User.Identity.IsAuthenticated)
+        {
+        <form id="account" method="post">
+            <div class="modal" tabindex="-1" role="dialog">
+            </div>
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Logout</h5>
+                            @*<button type="button" class="close1" asp-controller="Home" asp-action="Index">
+                                <span aria-hidden="true">&times;</span>
+                            </button>*@
+                        </div>
+                        <div class="modal-body">
+                            <p>Are you sure you want to logout? </p>
+                        </div>
+                        <div class="modal-footer">
+                            <button  class="btn close1  btn-secondary mr-lg-5" asp-controller="Home" asp-action="Index">Close</button>
+                            <button asp-page-handler="Logout" class="btn btn-primary">Yes</button>
+                        </div>
+                    </div>
+                </div>
+           
+
+        </form>
+
+            //class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" } asp-page-handler="Logout") "
+        }
+        else
+        {
+            <p>You have successfully logged out of the application.</p>
+        }
+    }
+</header>
+<body>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+<script>
+
+    $(".close1").click(function () {
+       // alert("logout success..");
+    })
+</script>

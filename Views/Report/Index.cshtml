@@ -1,0 +1,58 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using EmpWebApp.Areas.Identity.Data
+@inject SignInManager<ApplicationUser> singInManager
+@{
+    ViewData["Title"] = "CoreWebApp";
+
+}
+@if (singInManager.IsSignedIn(User))
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 ">
+                <div class="nav navbar justify-content-center d-flex" style="background-color:lavender">
+                    <h3>Reports</h3>
+                </div>
+                <div class="tm-container mx-auto m-lg-5">
+                    <section class="tm-section pt-2 pb-3">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xl-6 col-lg-6 tm-circle-img-container">
+                                    <a type="button" href="../Report/PrintReport" class="btn btn-outline-warning btn-lg"> <i class="fas fa-download"></i> Employee List</a> <br /> <br />
+
+                                </div>
+                                <div class="col-xl-6 col-lg-6 tm-flex-center-v tm-text-container tm-section-left">
+                                    <a type="button" href="../Report/PrintReport"  class="btn btn-outline-info btn-lg"> <i class="fas fa-download"></i> Officer List</a> <br /> <br />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container">
+        <div class="row justify-content-center mr-lg-5">
+            <div class="col-md-4">
+                <div class="modal-content  ">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Authorization</h5>
+                    </div>
+                    <div class="modal-body">
+                        <h5 class="mr-5" style="color:red">Authorization required</h5> <br />
+
+                        <h6>
+                            <a style="font-family:Verdana;" href="/Identity/Account/Login">Click Here</a>
+                            to Sing In
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
