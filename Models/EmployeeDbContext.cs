@@ -16,5 +16,12 @@ namespace EmpWebApp.Models
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Supplier> Suppliers { get; set; }
+        public DbSet<Purchase> Purchases { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            ////modelBuilder.Entity<Purchase>().Ignore(p => p.SupplierCode);
+            ////modelBuilder.Entity<Purchase>().Ignore(p => p.ProductCode);
+        }
     }
 }

@@ -32,5 +32,6 @@ namespace EmpWebApp.Models
         [Column(TypeName = "nvarchar(20)")]
         public string SupplierType { get; set; }
 
+
     }
 }
