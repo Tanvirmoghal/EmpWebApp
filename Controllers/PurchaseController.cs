@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EmpWebApp.Models;
+using EmpWebApp.DTO;
 
 namespace EmpWebApp.Controllers
 {
@@ -23,6 +24,25 @@ namespace EmpWebApp.Controllers
         {
             var employeeDbContext = _context.Purchases.Include(p => p.Product).Include(p => p.Supplier);
             return View(await employeeDbContext.ToListAsync());
+        }
+
+        public async Task<IActionResult> IndexDTO()
+        {
+            var data = from p in _context.Purchases
+                       join s in _context.Suppliers on p.SupplierId equals s.SupplierId
+                       join prod in _context.Products on p.ProductId equals prod.ProductId into AllData
+                       from dt in AllData.DefaultIfEmpty()
+                       select new PurchaseDTO
+                       {
+                           ChallanNo = p.ChallanNo,
+                           ChallanDate = p.ChallanDate,
+                           SupplierCode = s.SupplierCode,
+                           SupplierName = s.SupplierName,
+                           ProductCode = dt.ProductCode,
+                           ProductName = dt.ProductName,
+                           Remarks=p.Remarks
+                       };
+            return View(await data.ToListAsync());
         }
 
         // GET: Purchase/Details/5

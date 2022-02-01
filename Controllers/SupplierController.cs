@@ -6,12 +6,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EmpWebApp.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace EmpWebApp.Controllers
 {
     public class SupplierController : Controller
     {
         private readonly EmployeeDbContext _context;
+
 
         public SupplierController(EmployeeDbContext context)
         {
@@ -24,10 +26,10 @@ namespace EmpWebApp.Controllers
             return View(await _context.Suppliers.ToListAsync());
         }
 
-        
+
 
         // GET: Supplier/AddOrEdit
-        public IActionResult AddOrEdit(int Id=0)
+        public IActionResult AddOrEdit(int Id = 0)
         {
             if (Id == 0)
                 return View(new Supplier());
@@ -54,7 +56,7 @@ namespace EmpWebApp.Controllers
             return View(supplier);
         }
 
-        
+
         // POST: Supplier/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]

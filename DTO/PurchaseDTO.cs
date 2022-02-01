@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace EmpWebApp.DTO
+{
+    public class PurchaseDTO
+    {
+        
+        public int? PurchaseId { get; set; }
+        public int? SupplierId { get; set; }
+        public string ChallanNo { get; set; }
+        
+        public DateTime? ChallanDate { get; set; }
+        public int? ProductId { get; set; }
+        public decimal? PurchaseQty { get; set; }
+        public decimal? UnitPrice { get; set; }
+        public decimal? VAT { get; set; }
+        public decimal? TotalPrice { get; set; }
+        public string Remarks { get; set; }
+
+        public string SupplierCode { get; set; }
+        public string SupplierName { get; set; }
+        public string ProductCode { get; set; }
+        public string ProductName { get; set; }
+
+    }
+}

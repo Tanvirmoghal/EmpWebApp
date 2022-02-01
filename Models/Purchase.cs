@@ -17,7 +17,7 @@ namespace EmpWebApp.Models
         [Column(TypeName ="nvarchar(50)")]
         [DisplayName("Challan No")]
         public string ChallanNo { get; set; }
-        [Column(TypeName = "date")]
+        [DataType(DataType.Date)]
         [DisplayName("Challan Date")]
         public DateTime? ChallanDate { get; set; }
         [DisplayName("Product")]
