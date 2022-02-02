@@ -18,6 +18,7 @@ namespace EmpWebApp.Models
         [DisplayName("Challan No")]
         public string ChallanNo { get; set; }
         [DataType(DataType.Date)]
+        [DisplayFormat(DataFormatString = "{0:dd-MMM-yyyy}")]
         [DisplayName("Challan Date")]
         public DateTime? ChallanDate { get; set; }
         [DisplayName("Product")]

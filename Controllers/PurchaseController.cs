@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EmpWebApp.Models;
 using EmpWebApp.DTO;
+using System.Data;
 
 namespace EmpWebApp.Controllers
 {
@@ -28,6 +29,7 @@ namespace EmpWebApp.Controllers
 
         public async Task<IActionResult> IndexDTO()
         {
+            DataTable DataT = new DataTable();
             var data = from p in _context.Purchases
                        join s in _context.Suppliers on p.SupplierId equals s.SupplierId
                        join prod in _context.Products on p.ProductId equals prod.ProductId into AllData
@@ -42,6 +44,7 @@ namespace EmpWebApp.Controllers
                            ProductName = dt.ProductName,
                            Remarks=p.Remarks
                        };
+            
             return View(await data.ToListAsync());
         }
 
