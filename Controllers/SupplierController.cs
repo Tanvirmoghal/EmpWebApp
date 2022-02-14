@@ -7,34 +7,37 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EmpWebApp.Models;
 using Microsoft.AspNetCore.Identity;
+using EmpWebApp.Interfaces;
 
 namespace EmpWebApp.Controllers
 {
     public class SupplierController : Controller
     {
-        private readonly EmployeeDbContext _context;
+       // private readonly EmployeeDbContext _context;
+        private readonly ISupplierRepository _supRepos;
 
 
-        public SupplierController(EmployeeDbContext context)
+        public SupplierController(ISupplierRepository supplierRepository)  //, IGenericService<Supplier> genericService
         {
-            _context = context;
+            _supRepos = supplierRepository;
+           // _genericService = genericService;
         }
 
         // GET: Supplier
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Suppliers.ToListAsync());
+            return View(await _supRepos.GetAllAsync());
         }
 
 
 
         // GET: Supplier/AddOrEdit
-        public IActionResult AddOrEdit(int Id = 0)
+        public async Task<IActionResult> AddOrEdit(int Id = 0)
         {
             if (Id == 0)
                 return View(new Supplier());
             else
-                return View(_context.Suppliers.Find(Id));
+                return View(_supRepos.GetByIdAsync(Id));
         }
 
         // POST: Supplier/Create
@@ -46,11 +49,7 @@ namespace EmpWebApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (supplier.SupplierId == 0)
-                    _context.Add(supplier);
-                else
-                    _context.Update(supplier);
-                await _context.SaveChangesAsync();
+                await _supRepos.InsertAsync(supplier);
                 return RedirectToAction(nameof(Index));
             }
             return View(supplier);
@@ -58,13 +57,11 @@ namespace EmpWebApp.Controllers
 
 
         // POST: Supplier/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id)
+        //[HttpPost, ActionName("Delete")]
+        //[ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int Id)
         {
-            var supplier = await _context.Suppliers.FindAsync(id);
-            _context.Suppliers.Remove(supplier);
-            await _context.SaveChangesAsync();
+            await _supRepos.DeleteAsync(Id);
             return RedirectToAction(nameof(Index));
         }
 

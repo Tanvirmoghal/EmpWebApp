@@ -1,5 +1,7 @@
 using EmpWebApp.Data;
+using EmpWebApp.Interfaces;
 using EmpWebApp.Models;
+using EmpWebApp.Repositories;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +31,8 @@ namespace EmpWebApp
             // Sql server Connection service
             services.AddDbContext<EmployeeDbContext>(options =>
             options.UseSqlServer(Configuration.GetConnectionString("EmpConnectionStrings")));
+
+            services.AddScoped<ISupplierRepository, SupplierRepository>();
 
             //services.AddDbContext<AuthDbContext>(options =>
             //options.UseSqlServer(Configuration.GetConnectionString("EmpConnectionStrings")));
